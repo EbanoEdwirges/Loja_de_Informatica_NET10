@@ -70,6 +70,8 @@ namespace Loja_de_Informatica_NET10
                 else if (opcao == "2")
                 {
                     menu.MenuFornecedor();
+
+
                 }
 
                 //3-Produto!

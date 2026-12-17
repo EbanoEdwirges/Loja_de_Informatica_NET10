@@ -36,11 +36,14 @@ namespace Loja_de_Informatica_NET10
         internal void CadastrarFuncionario()
         {
             //Também foram implementados no método "BuscarFuncionarioPorNome"
+            //CompareInfo: Passa configurações do método CompareInfo do novo objeto da Classe CultureInfo para novo objeto criado do tipo CompareInfo
+            //CultureInfo: Cria objeto com as funções da Classe CultureInfo na linguagem pt-BR
             CompareInfo comparador = new CultureInfo("pt-BR").CompareInfo;
 
             //Também foram implementados no método "BuscarFuncionarioPorNome"
             Funcionario funcionario = new Funcionario();
 
+            //Cadastro do nome
             while (true)
             {
                 ListarFuncionarios();
@@ -70,6 +73,7 @@ namespace Loja_de_Informatica_NET10
 
                 bool nomeDuplicado = false;
 
+                //Verifica se já existe Funcionário com esse nome
                 foreach (Funcionario funcionarioExistente in _funcionarios)
                 {
                     if (comparador.Compare(funcionarioExistente.Nome, funcionario.Nome, CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace) == 0)
@@ -147,7 +151,7 @@ namespace Loja_de_Informatica_NET10
                 bool cpfDuplicado = false;
                 foreach (Funcionario funcionarioExistente in _funcionarios)
                 {
-                    if (comparador.Compare(funcionarioExistente.CPF, funcionario.CPF, CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace) == 0)
+                    if (comparador.Compare(funcionarioExistente.CPF, funcionario.CPF) == 0)
                     {
                         cpfDuplicado = true;
                         break;

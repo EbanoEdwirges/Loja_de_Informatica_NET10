@@ -11,9 +11,9 @@ namespace Loja_de_Informatica_NET10
     //CLASSE MENU
     internal class Menu
     {
-        internal static string opcaoErro = ">> VALOR INFORMADO INVÁLIDO, FAVOR!! <<\n";
-
         internal static string nomeLoja = "\nLOJA DE INFORMÁTICA!\n\n\n";
+
+        internal static string opcaoErro = ">> VALOR INFORMADO INVÁLIDO, FAVOR!! <<\n";
 
         //MÉTODO EXIBIR MENU PRINCIPAL
         public string MenuPrincipal()

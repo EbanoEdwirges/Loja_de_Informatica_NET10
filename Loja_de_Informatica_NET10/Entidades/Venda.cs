@@ -26,6 +26,6 @@ namespace Loja_de_Informatica_NET10
 
         public long QtdVenda { get; set; }
 
-        public double ValorTotal { get; set; }
+        public decimal ValorTotal { get; set; }
     }
 }

@@ -194,8 +194,8 @@ namespace Loja_de_Informatica_NET10
             funcionario.Funcao = Console.ReadLine() ?? "";
 
             Console.Write("Salário: ");
-            double salario;
-            while (!double.TryParse(Console.ReadLine(), out salario))
+            decimal salario;
+            while (!decimal.TryParse(Console.ReadLine(), out salario))
             {
                 Console.Write("Salário inválido! Informe valor correto: ");
             }
@@ -576,8 +576,8 @@ namespace Loja_de_Informatica_NET10
             string entradaSalario = Console.ReadLine() ?? "";
             if (!string.IsNullOrWhiteSpace(entradaSalario))
             {
-                double salario;
-                while (!double.TryParse(entradaSalario, out salario))
+                decimal salario;
+                while (!decimal.TryParse(entradaSalario, out salario))
                 {
                     Console.WriteLine("Salário inválido! Informe valor compatível: ");
                     entradaSalario = Console.ReadLine() ?? "";
@@ -1179,12 +1179,12 @@ namespace Loja_de_Informatica_NET10
 
             //VALOR DE COMPRA
             Console.Write("Valor de compra: ");
-            double.TryParse(Console.ReadLine(), out double valorCompra);
+            decimal.TryParse(Console.ReadLine(), out decimal valorCompra);
             produto.ValorCompra = valorCompra;
 
             //VALOR DE VENDA
             Console.Write("Valor de Venda: ");
-            double.TryParse(Console.ReadLine(), out double valorVenda);
+            decimal.TryParse(Console.ReadLine(), out decimal valorVenda);
             produto.ValorVenda = valorVenda;
 
             //ADICIONANDO NOVO OBJETO PRODUTO A LISTA DE PRODUTOS DA CATEGORIA QUE FOI ENCONTRADA COM MÉTODO BUSCAR CATEGORIA E ALOCADO EM "categoriaProduto"
@@ -1708,7 +1708,7 @@ namespace Loja_de_Informatica_NET10
 
             if (!string.IsNullOrWhiteSpace(entrada))
             {
-                if (double.TryParse(entrada, out double valorCompra))
+                if (decimal.TryParse(entrada, out decimal valorCompra))
                 {
                     produto.ValorCompra = valorCompra;
                 }
@@ -1721,7 +1721,7 @@ namespace Loja_de_Informatica_NET10
 
             if (string.IsNullOrWhiteSpace(entrada))
             {
-                if (double.TryParse(entrada, out double valorVenda))
+                if (decimal.TryParse(entrada, out decimal valorVenda))
                 {
                     produto.ValorVenda = valorVenda;
                 }
@@ -1730,7 +1730,7 @@ namespace Loja_de_Informatica_NET10
 
         //PRODUTOS FORNECEDOR
         //CADASTRAR PRODUTO FORNECEDOR
-        internal void CadastrarProdutoFornecedor(Fornecedor fornecedor, string codigo, string nome, double valorCompra)
+        internal void CadastrarProdutoFornecedor(Fornecedor fornecedor, string codigo, string nome, decimal valorCompra)
         {
             Produto produto = new Produto();
 
@@ -1787,7 +1787,7 @@ namespace Loja_de_Informatica_NET10
         }
 
         //EDITAR PRODUTO FORNECEDOR POR CÓDIGO
-        internal void EditarProdutoFornecedor(Fornecedor fornecedor, string codigo, string nome, double valorCompra)
+        internal void EditarProdutoFornecedor(Fornecedor fornecedor, string codigo, string nome, decimal valorCompra)
         {
             Produto produto = BuscarProdutoFornecedorPorCodigo(fornecedor, codigo);
 

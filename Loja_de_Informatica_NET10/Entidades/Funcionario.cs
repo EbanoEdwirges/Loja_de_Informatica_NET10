@@ -17,7 +17,7 @@ namespace Loja_de_Informatica_NET10
 
         public string Funcao { get; set; } = "";
 
-        public double Salario { get; set; }
+        public decimal Salario { get; set; }
 
         /*
         //forma auternativa de declarar métodos Get e Set

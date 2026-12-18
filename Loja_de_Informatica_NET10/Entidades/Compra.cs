@@ -18,7 +18,7 @@ namespace Loja_de_Informatica_NET10
 
         public List<ItemCompra> _itensCompra = new List<ItemCompra>();
 
-        public double ValorTotal { get; set; }
+        public decimal ValorTotal { get; set; }
 
         public NotaFiscal? NotaFiscal { get; set; }
 

@@ -421,10 +421,10 @@ namespace Loja_de_Informatica_NET10
                 ListarFuncionarios();
 
                 Console.Write("Informe CPF: ");
-                cpf = Console.ReadLine() ?? "";
-                Console.Clear();
+                //cpf = Console.ReadLine() ?? "";
+                //Console.Clear();
 
-                funcionario = BuscarFuncionarioPorCPF(cpf);
+                funcionario = BuscarFuncionarioPorCPF(Console.ReadLine() ?? "");
                 Console.Clear();
             }
 
@@ -477,7 +477,7 @@ namespace Loja_de_Informatica_NET10
             Console.WriteLine(Menu.nomeLoja);
             Console.WriteLine("EDITAR FUNCIONÁRIO\n");
 
-            Console.WriteLine("INFORME '0' PARA RETORNAR!\n");
+            Console.WriteLine("INFORME '0' PARA RETORNAR OU!\n");
             Console.WriteLine("Informe CPF: ");
             string cpf = Console.ReadLine() ?? "";
             Console.Clear();

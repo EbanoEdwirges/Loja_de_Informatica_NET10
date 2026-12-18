@@ -17,9 +17,9 @@ namespace Loja_de_Informatica_NET10
 
         public string NomeFornecedor { get; set; } = "";
 
-        public double ValorCompra { get; set; }
+        public decimal ValorCompra { get; set; }
 
-        public double ValorVenda { get; set; }
+        public decimal ValorVenda { get; set; }
 
         public int Estoque { get; set; }
     }

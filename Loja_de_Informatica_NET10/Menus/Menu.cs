@@ -50,6 +50,105 @@ namespace Loja_de_Informatica_NET10
             return entrada;
         }
 
+        //MENU FUNCIONÁRIOS
+        public string MenuFuncionario()
+        {
+            Console.WriteLine(nomeLoja);
+            Console.WriteLine("FUNCIONÁRIOS:\n");
+            Console.WriteLine("1-Cadastrar Funcionário;");
+            Console.WriteLine("2-Consultar;");
+            Console.WriteLine("3-Editar;");
+            Console.WriteLine("4-Remover;\n");
+            Console.WriteLine("0-Retornar.");
+            string entrada = Console.ReadLine() ?? "";
+
+            while (entrada != "1" && entrada != "2" && entrada != "3" && entrada != "4" && entrada != "0")
+            {
+                Console.Clear();
+                Console.WriteLine(nomeLoja);
+                Console.WriteLine("FUNCIONÁRIOS:\n");
+                Console.WriteLine(opcaoErro);
+                Console.WriteLine("Informe:\n");
+                Console.WriteLine("1-Cadastrar Funcionário;");
+                Console.WriteLine("2-Consultar;");
+                Console.WriteLine("3-Editar;");
+                Console.WriteLine("4-Remover;\n");
+                Console.WriteLine("0-Retornar.");
+                entrada = Console.ReadLine() ?? "";
+            }
+            Console.Clear();
+
+            return entrada;
+        }
+
+        //MENU FORNECEDORES
+        public string MenuFornecedor()
+        {
+            Console.WriteLine(nomeLoja);
+            Console.WriteLine("FORNECEDORES!\n");
+            Console.WriteLine("CADASTRO FORNECEDOR!\n");
+            Console.WriteLine("1-Cadastrar;");
+            Console.WriteLine("2-Consultar;");
+            Console.WriteLine("3-Editar;");
+            Console.WriteLine("4-Remover;");
+            Console.WriteLine("5-Produtos Fornecedor;\n");
+            Console.WriteLine("0-Retornar.");
+            string entrada = Console.ReadLine() ?? "";
+
+            while (entrada != "1" && entrada != "2" && entrada != "3" && entrada != "4" && entrada != "5" && entrada != "0")
+            {
+                Console.Clear();
+                Console.WriteLine(nomeLoja);
+                Console.WriteLine("FORNECEDORES!\n");
+                Console.WriteLine("CADASTRO FORNECEDOR!\n");
+                Console.WriteLine(opcaoErro);
+                Console.WriteLine("Informe:\n");
+                Console.WriteLine("1-Cadastrar;");
+                Console.WriteLine("2-Consultar;");
+                Console.WriteLine("3-Editar;");
+                Console.WriteLine("4-Remover;");
+                Console.WriteLine("5-Produtos Fornecedor;\n");
+                Console.WriteLine("0-Retornar.");
+                entrada = Console.ReadLine() ?? "";
+            }
+            Console.Clear();
+
+            return entrada;
+        }
+
+        //MENU PRODUTOS
+        public string MenuProduto()
+        {
+            Console.WriteLine(nomeLoja);
+            Console.WriteLine("PRODUTOS!\n");
+            Console.WriteLine("CADASTRO PRODUTO!\n");
+            Console.WriteLine("1-Cadastrar Produto;");
+            Console.WriteLine("2-Consultar;");
+            Console.WriteLine("3-Editar;");
+            Console.WriteLine("4-Remover;");
+            Console.WriteLine("0-Retornar.");
+            string entrada = Console.ReadLine() ?? "";
+
+            while (entrada != "1" && entrada != "2" && entrada != "3" && entrada != "4" && entrada != "5" && entrada != "0")
+            {
+                Console.Clear();
+                Console.WriteLine(nomeLoja);
+                Console.WriteLine("PRODUTOS:\n");
+                Console.WriteLine("CADASTRO PRODUTO!\n");
+                Console.WriteLine(opcaoErro);
+                Console.WriteLine("Informe:\n");
+                Console.WriteLine("1-Cadastrar Produto;");
+                Console.WriteLine("2-Consultar;");
+                Console.WriteLine("3-Editar;");
+                Console.WriteLine("4-Remover;");
+                Console.WriteLine("0-Retornar.");
+                entrada = Console.ReadLine() ?? "";
+            }
+            Console.Clear();
+
+            return entrada;
+        }
+
         //MENU VENDAS
         public string MenuVenda()
         {
@@ -137,103 +236,6 @@ namespace Loja_de_Informatica_NET10
                 Console.WriteLine("2-Consultar;");
                 Console.WriteLine("3-Editar;");
                 Console.WriteLine("4-Remover;\n");
-                Console.WriteLine("0-Retornar.");
-                entrada = Console.ReadLine() ?? "";
-            }
-            Console.Clear();
-
-            return entrada;
-        }
-
-        //MENU FUNCIONÁRIOS
-        public string MenuFuncionario()
-        {
-            Console.WriteLine(nomeLoja);
-            Console.WriteLine("FUNCIONÁRIOS:\n");
-            Console.WriteLine("1-Cadastrar Funcionário;");
-            Console.WriteLine("2-Consultar;");
-            Console.WriteLine("3-Editar;");
-            Console.WriteLine("4-Remover;\n");
-            Console.WriteLine("0-Retornar.");
-            string entrada = Console.ReadLine() ?? "";
-
-            while (entrada != "1" && entrada != "2" && entrada != "3" && entrada != "4" && entrada != "0")
-            {
-                Console.Clear();
-                Console.WriteLine(nomeLoja);
-                Console.WriteLine("FUNCIONÁRIOS:\n");
-                Console.WriteLine(opcaoErro);
-                Console.WriteLine("Informe:\n");
-                Console.WriteLine("1-Cadastrar Funcionário;");
-                Console.WriteLine("2-Consultar;");
-                Console.WriteLine("3-Editar;");
-                Console.WriteLine("4-Remover;\n");
-                Console.WriteLine("0-Retornar.");
-                entrada = Console.ReadLine() ?? "";
-            }
-            Console.Clear();
-
-            return entrada;
-        }
-
-        //MENU FORNECEDORES
-        public string MenuFornecedor()
-        {
-            Console.WriteLine(nomeLoja);
-            Console.WriteLine("FORNECEDORES:\n");
-            Console.WriteLine("1-Cadastrar Fornecedor;");
-            Console.WriteLine("2-Consultar;");
-            Console.WriteLine("3-Editar;");
-            Console.WriteLine("4-Remover;");
-            Console.WriteLine("5-Produtos Fornecedor;\n");
-            Console.WriteLine("0-Retornar.");
-            string entrada = Console.ReadLine() ?? "";
-
-            while (entrada != "1" && entrada != "2" && entrada != "3" && entrada != "4" && entrada != "5" && entrada != "0")
-            {
-                Console.Clear();
-                Console.WriteLine(nomeLoja);
-                Console.WriteLine("FORNECEDORES:\n");
-                Console.WriteLine(opcaoErro);
-                Console.WriteLine("Informe:\n");
-                Console.WriteLine("1-Cadastrar Fornecedor;");
-                Console.WriteLine("2-Consultar;");
-                Console.WriteLine("3-Editar;");
-                Console.WriteLine("4-Remover;");
-                Console.WriteLine("5-Produtos Fornecedor;\n");
-                Console.WriteLine("0-Retornar.");
-                entrada = Console.ReadLine() ?? "";
-            }
-            Console.Clear();
-
-            return entrada;
-        }
-
-        //MENU PRODUTOS
-        public string MenuProduto()
-        {
-            Console.WriteLine(nomeLoja);
-            Console.WriteLine("PRODUTOS:\n");
-            Console.WriteLine("1-Categoria Produto;\n");
-            Console.WriteLine("2-Cadastrar Produto!");
-            Console.WriteLine("3-Consultar!");
-            Console.WriteLine("4-Editar;");
-            Console.WriteLine("5-Remover;");
-            Console.WriteLine("0-Retornar.");
-            string entrada = Console.ReadLine() ?? "";
-
-            while (entrada != "1" && entrada != "2" && entrada != "3" && entrada != "4" && entrada != "5" && entrada != "0")
-            {
-                Console.Clear();
-                Console.WriteLine(nomeLoja);
-                Console.WriteLine("PRODUTOS:\n");
-                Console.WriteLine(opcaoErro);
-                Console.WriteLine("Informe:\n");
-                Console.WriteLine("1-Categoria Produto;\n");
-                Console.WriteLine("2-Cadastrar Produto!");
-                Console.WriteLine("3-Consultar!");
-                Console.WriteLine("4-Editar;");
-                Console.WriteLine("5-Remover;");
                 Console.WriteLine("0-Retornar.");
                 entrada = Console.ReadLine() ?? "";
             }

@@ -29,7 +29,7 @@ namespace Loja_de_Informatica_NET10
                 //1-Funcionário!
                 if (opcao == "1")
                 {
-                    while (true) //Mantém no Menu Funcionário
+                    while (true) //Mantém no Menu Funcionário após return dos métodos a baixo
                     {
 
                         opcao = menu.MenuFuncionario();
@@ -40,10 +40,10 @@ namespace Loja_de_Informatica_NET10
                             sistemaLoja.CadastrarFuncionario();
                         }
 
-                        //2-Consultar
+                        //2-Consultar por Nome
                         else if (opcao == "2")
                         {
-                            sistemaLoja.ConsultarFuncionarioNome();
+                            sistemaLoja.ConsultarFuncionariosNome();
                         }
 
                         //3-Editar
@@ -69,15 +69,82 @@ namespace Loja_de_Informatica_NET10
                 //2-Fornecedor!
                 else if (opcao == "2")
                 {
-                    menu.MenuFornecedor();
+                    while (true)
+                    {
+                        opcao = menu.MenuFornecedor();
 
+                        //1-Cadastrar Fornecedor
+                        if (opcao == "1")
+                        {
+                            sistemaLoja.CadastrarFornecedor();
+                        }
+
+                        //2-Consultar por Nome
+                        else if (opcao == "2")
+                        {
+                            sistemaLoja.ConsultarFornecedoresNome();
+                        }
+
+                        //3-Editar
+                        else if (opcao == "3")
+                        {
+                            sistemaLoja.EditarFornecedorCNPJ();
+                        }
+
+                        //4-Remover
+                        else if (opcao == "4")
+                        {
+                            sistemaLoja.RemoverFornecedorCNPJ();
+                        }
+
+                        //0-Retornar
+                        else if (opcao == "0")
+                        {
+                            break;
+                        }
+
+                    }
 
                 }
 
                 //3-Produto!
                 else if (opcao == "3")
                 {
-                    menu.MenuProduto();
+                    opcao = menu.MenuProduto();
+
+                    while (true)
+                    {
+                        //1-Cadastrar Produto
+                        if (opcao == "1")
+                        {
+                            sistemaLoja.CadastrarProduto();
+                        }
+
+                        //2-Consultar Produto
+                        else if (opcao == "2")
+                        {
+                            sistemaLoja.ConsultarProdutoPorNome();
+                        }
+
+                        //3-Editar Produto
+                        else if (opcao == "3")
+                        {
+                            sistemaLoja.EditarProduto();
+                        }
+
+                        //4-Remover
+                        else if (opcao == "4")
+                        {
+                            sistemaLoja.RemoverProduto();
+                        }
+
+                        //0-Retornar
+                        else if (opcao == "0")
+                        {
+                            break;
+                        }
+
+                    }
                 }
 
                 //4-Cliente!

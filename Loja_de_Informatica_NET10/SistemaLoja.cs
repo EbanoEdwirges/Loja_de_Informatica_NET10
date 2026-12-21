@@ -5,7 +5,8 @@ using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Globalization;//Adicionar Classes CultureInfo(IgnoreNonSpace-Ignorar acentuação em textos) e ComprareInfo(IgnoreCase-Ignorar Maiúsculo e Minúsculo)
+using System.Globalization;
+using System.Reflection.Metadata.Ecma335;//Adicionar Classes CultureInfo(IgnoreNonSpace-Ignorar acentuação em textos) e ComprareInfo(IgnoreCase-Ignorar Maiúsculo e Minúsculo)
 
 namespace Loja_de_Informatica_NET10
 {
@@ -28,6 +29,11 @@ namespace Loja_de_Informatica_NET10
 
         internal List<CategoriaProduto> _categoriasProdutos = new List<CategoriaProduto>();
 
+
+        //CompareInfo: Passa configurações do método CompareInfo do novo objeto da Classe CultureInfo para novo objeto criado do tipo CompareInfo
+        //CultureInfo: Cria objeto com as funções da Classe CultureInfo na linguagem pt-BR
+        CompareInfo comparador = new CultureInfo("pt-BR").CompareInfo;
+
         //MÉTODOS SISTEMA LOJA PARA MENU
         //MÉTODO EBIBIR MENU PRINCIPAL
 
@@ -35,11 +41,6 @@ namespace Loja_de_Informatica_NET10
         //MÉTODO CADASTRAR FUNCIONÁRIOO
         internal void CadastrarFuncionario()
         {
-            //Também foram implementados no método "BuscarFuncionarioPorNome"
-            //CompareInfo: Passa configurações do método CompareInfo do novo objeto da Classe CultureInfo para novo objeto criado do tipo CompareInfo
-            //CultureInfo: Cria objeto com as funções da Classe CultureInfo na linguagem pt-BR
-            CompareInfo comparador = new CultureInfo("pt-BR").CompareInfo;
-
             //Também foram implementados no método "BuscarFuncionarioPorNome"
             Funcionario funcionario = new Funcionario();
 
@@ -248,21 +249,16 @@ namespace Loja_de_Informatica_NET10
             return null;
         }
 
-        //BUSCAR FUNCIONÁRIO PELO NOME
-        internal List<Funcionario> BuscarFuncionarioPorNome(string nome)
+        //BUSCAR FUNCIONÁRIOS PELO NOME
+        internal List<Funcionario> BuscarFuncionariosPorNome(string nome)
         {
             List<Funcionario> _funcionariosEncontrados = new List<Funcionario>();
 
-            if (string.IsNullOrWhiteSpace(nome))
-            {
-                return _funcionariosEncontrados;
-            }
-
             //Cria objeto com as funções da Classe CultureInfo na linguagem pt-BR
-            CultureInfo cultura = new CultureInfo("pt-BR");
+            //CultureInfo cultura = new CultureInfo("pt-BR");
 
             //Passa configurações do método CompareInfo do novo objeto da Classe CultureInfo para novo objeto criado do tipo CompareInfo
-            CompareInfo comparador = cultura.CompareInfo;
+            //CompareInfo comparador = cultura.CompareInfo;
 
             foreach (Funcionario funcionario in _funcionarios)
             {
@@ -276,27 +272,57 @@ namespace Loja_de_Informatica_NET10
             return _funcionariosEncontrados;
         }
 
-        //MÉTODO CONSULTAR FUNCIONÁRIO
+        /*
+        //MÉTODO CONSULTAR FUNCIONÁRIO PELO CPF
         internal void ConsultarFuncionarioCPF()
         {
-            Console.Write($"Informe CPF: ");
-            string cpf = Console.ReadLine() ?? "";
+            string cpf;
+            while (true)
+            {
+                Console.WriteLine(Menu.nomeLoja);
+                Console.WriteLine("CONSULTAR FUNCIONÁRIO\n");
+
+                Console.WriteLine("INFORME '0' PARA RETORNAR ou!\n");
+                Console.Write($"Informe CPF: ");
+
+                cpf = Console.ReadLine() ?? "";
+
+                if (cpf == "0")
+                {
+                    return;
+                }
+
+                Console.Clear();
+
+                if (string.IsNullOrWhiteSpace(cpf))
+                {
+                    Console.WriteLine("VALOR INVÁLIDO!\n");
+                    Console.WriteLine("Precione qualquer tecla para tentar novamente!");
+                    Console.ReadKey();
+                    Console.Clear();
+                    continue;
+                }
+                break;
+            }
 
             Funcionario? funcionario = BuscarFuncionarioPorCPF(cpf);
 
             if (funcionario == null)
             {
-                Console.WriteLine(">>> Funcionario não encontrado!");
-
+                Console.WriteLine(">>> Funcionario não encontrado!\n");
+                Console.WriteLine("Precione qualquer tecla para retornar!");
+                Console.ReadKey();
+                Console.Clear();
                 return;
             }
             Console.WriteLine($"Nome: {funcionario.Nome}");
             Console.WriteLine($"Telefone: {funcionario.Telefone}");
             Console.WriteLine($"Função: {funcionario.Funcao}");
         }
+        */
 
         //CONSULTAR FUNCIONARIO PELO NOME
-        internal void ConsultarFuncionarioNome()
+        internal void ConsultarFuncionariosNome()
         {
             ListarFuncionarios();
 
@@ -305,57 +331,73 @@ namespace Loja_de_Informatica_NET10
                 return;
             }
 
-            Console.WriteLine(Menu.nomeLoja);
-            Console.WriteLine("CONSULTAR FUNCIONÁRIO\n");
-
-            Console.WriteLine("INFORME '0' PARA RETORNAR ou!\n");
-            Console.Write("Informe Nome: ");
-            string nomeFuncionario = Console.ReadLine() ?? "";
-            Console.Clear();
-
-            if (nomeFuncionario == "0")
-            {
-                return;
-            }
-
-            List<Funcionario> _funcionariosEncontrados = BuscarFuncionarioPorNome(nomeFuncionario);
-
-            while (_funcionariosEncontrados.Count == 0)
+            List<Funcionario> _funcionariosEncontrados;
+            string nomeFuncionario;
+            while (true)
             {
                 Console.WriteLine(Menu.nomeLoja);
                 Console.WriteLine("CONSULTAR FUNCIONÁRIO\n");
 
-                Console.WriteLine(">>> Não foi encontrado Funcionário!! <<<\n");
-                Console.WriteLine("1-Tentar novamente;");
-                Console.WriteLine("0-Retornar.");
-
-                string opcao = Console.ReadLine() ?? "";
+                Console.WriteLine("INFORME '0' PARA RETORNAR ou!\n");
+                Console.Write("Informe Nome: ");
+                nomeFuncionario = Console.ReadLine() ?? "";
                 Console.Clear();
 
-                while (opcao != "1" && opcao != "0")
-                {
-                    Console.WriteLine(Menu.nomeLoja);
-                    Console.WriteLine("CONSULTAR FUNCIONÁRIO\n");
-
-                    Console.WriteLine("1-Tentar novamente;");
-                    Console.WriteLine("0-Retornar.");
-                    opcao = Console.ReadLine() ?? "";
-                    Console.Clear();
-                }
-
-                if (opcao == "0")
+                if (nomeFuncionario == "0")
                 {
                     return;
                 }
 
-                ListarFuncionarios();
+                if (string.IsNullOrWhiteSpace(nomeFuncionario))
+                {
+                    Console.WriteLine("VALOR INVÁLIDO!");
+                    Console.WriteLine("Precione qualquer tecla para tentar novamente!");
+                    Console.ReadKey();
+                    Console.Clear();
+                    continue;
+                }
 
-                Console.WriteLine(Menu.nomeLoja);
-                Console.WriteLine("CONSULTAR FUNCIONÁRIO\n");
+                _funcionariosEncontrados = BuscarFuncionariosPorNome(nomeFuncionario);
 
-                Console.Write("Informe Nome: ");
-                _funcionariosEncontrados = BuscarFuncionarioPorNome(Console.ReadLine() ?? "");
-                Console.Clear();
+                while (_funcionariosEncontrados.Count == 0)
+                {
+                    Console.WriteLine(Menu.nomeLoja);
+                    Console.WriteLine("CONSULTAR FUNCIONÁRIO\n");
+
+                    Console.WriteLine(">>> Não foi encontrado Funcionário!! <<<\n");
+                    Console.WriteLine("1-Tentar novamente;");
+                    Console.WriteLine("0-Retornar.");
+
+                    string opcao = Console.ReadLine() ?? "";
+                    Console.Clear();
+
+                    while (opcao != "1" && opcao != "0")
+                    {
+                        Console.WriteLine(Menu.nomeLoja);
+                        Console.WriteLine("CONSULTAR FUNCIONÁRIO\n");
+
+                        Console.WriteLine("1-Tentar novamente;");
+                        Console.WriteLine("0-Retornar.");
+                        opcao = Console.ReadLine() ?? "";
+                        Console.Clear();
+                    }
+
+                    if (opcao == "0")
+                    {
+                        return;
+                    }
+
+                    ListarFuncionarios();
+
+                    Console.WriteLine(Menu.nomeLoja);
+                    Console.WriteLine("CONSULTAR FUNCIONÁRIO\n");
+
+                    Console.Write("Informe Nome: ");
+                    _funcionariosEncontrados = BuscarFuncionariosPorNome(Console.ReadLine() ?? "");
+                    Console.Clear();
+                }
+
+                break;
             }
 
             foreach (Funcionario funcionario in _funcionariosEncontrados)
@@ -437,7 +479,7 @@ namespace Loja_de_Informatica_NET10
             opcao = Console.ReadLine() ?? "";
             Console.Clear();
 
-            while(opcao != "1" && opcao != "0")
+            while (opcao != "1" && opcao != "0")
             {
                 Console.WriteLine("VALOR INVÁLIDO!\n");
                 Console.Write($"Nome: {funcionario.Nome} - ");
@@ -450,7 +492,7 @@ namespace Loja_de_Informatica_NET10
                 Console.Clear();
             }
 
-            if(opcao == "0")
+            if (opcao == "0")
             {
                 return;
             }
@@ -599,14 +641,137 @@ namespace Loja_de_Informatica_NET10
         {
             Fornecedor fornecedor = new Fornecedor();
 
-            Console.Write("Nome: ");
-            fornecedor.Nome = Console.ReadLine() ?? "";
+            while (true)
+            {
+                Console.WriteLine(Menu.nomeLoja);
+                Console.WriteLine("CADASTRO FORNECEDOR!\n");
+                Console.WriteLine("INFORME NOME FORNECEDOR OU '0' PARA RETORNAR!\n");
 
-            Console.Write("Telefone: ");
-            fornecedor.Telefone = Console.ReadLine() ?? "";
+                Console.Write("Nome: ");
+                fornecedor.Nome = (Console.ReadLine() ?? "").Trim();
+                Console.Clear();
+                if (fornecedor.Nome == "0")
+                {
+                    return;
+                }
 
-            Console.Write("CNPJ: ");
-            fornecedor.CNPJ = Console.ReadLine() ?? "";
+                if (string.IsNullOrWhiteSpace(fornecedor.Nome))
+                {
+                    Console.WriteLine("Nome Inválido!");
+                    Console.WriteLine("Informe qualquer tecla para continuar!");
+                    Console.ReadKey();
+                    Console.Clear();
+                    continue;
+                }
+
+                bool nomeDuplicado = false;
+                foreach (Fornecedor fornecedorExistente in _fornecedores)
+                {
+                    if (comparador.Compare(fornecedorExistente.Nome, fornecedor.Nome) == 0)
+                    {
+                        nomeDuplicado = true;
+                        break;
+                    }
+                }
+
+                if (nomeDuplicado)
+                {
+                    Console.WriteLine(Menu.nomeLoja);
+                    Console.WriteLine("Já existe Fornecedor com este Nome!");
+                    Console.WriteLine("1-Tentar outro Nome;");
+                    Console.WriteLine("0-Retornar.");
+
+                    string opcao = Console.ReadLine() ?? "";
+                    Console.Clear();
+
+                    while (opcao != "1" && opcao != "0")
+                    {
+                        Console.WriteLine(Menu.nomeLoja);
+                        Console.WriteLine("OPÇÃO INVÁLIDA!\n");
+                        Console.WriteLine("1-Tentar outro Nome;");
+                        Console.WriteLine("0-Retornar.");
+                        opcao = Console.ReadLine() ?? "";
+                        Console.Clear();
+                    }
+
+                    if (opcao == "0")
+                    {
+                        return;
+                    }
+
+                    continue;
+                }
+
+                Console.WriteLine(Menu.nomeLoja);
+                Console.WriteLine($"Nome: {fornecedor.Nome}");
+                Console.Write("Telefone: ");
+                fornecedor.Telefone = Utilitarios.somenteNumeros(Console.ReadLine() ?? "");
+                Console.Clear();
+                while (fornecedor.Telefone.Length != 11)
+                {
+                    Console.WriteLine("Formato Telefone 'DDD + 9 números'!\n");
+                    Console.Write("Telefone: ");
+                    fornecedor.Telefone = Utilitarios.somenteNumeros(Console.ReadLine() ?? "");
+                    Console.Clear();
+                }
+
+                while (true)
+                {
+                    Console.WriteLine(Menu.nomeLoja);
+                    Console.WriteLine($"Nome: {fornecedor.Nome}");
+                    Console.WriteLine($"Telefone: {fornecedor.Telefone}");
+                    Console.Write("CNPJ: ");
+                    fornecedor.CNPJ = Utilitarios.somenteNumeros(Console.ReadLine() ?? "");
+                    Console.Clear();
+                    while (fornecedor.CNPJ.Length != 14)
+                    {
+                        Console.WriteLine("CNPJ precisa ter 14 numerais para ser válido!\n");
+                        Console.Write("CNPJ: ");
+                        fornecedor.CNPJ = Utilitarios.somenteNumeros(Console.ReadLine() ?? "");
+                        Console.Clear();
+                    }
+
+                    bool cnpjDuplicado = false;
+                    foreach (Fornecedor fornecedorExistente in _fornecedores)
+                    {
+                        if (comparador.Compare(fornecedorExistente.CNPJ, fornecedor.CNPJ) == 0)
+                        {
+                            cnpjDuplicado = true;
+                            break;
+                        }
+                    }
+
+                    if (cnpjDuplicado)
+                    {
+                        Console.WriteLine("Já existe Fornecedor com esse CNPJ!");
+                        Console.WriteLine("1-Tentar outro CNPJ;");
+                        Console.WriteLine("0-Retornar.");
+
+                        string opcao = Console.ReadLine() ?? "";
+                        Console.Clear();
+
+                        while (opcao != "1" && opcao != "0")
+                        {
+                            Console.WriteLine("OPÇÃO INVÁLIDA!");
+                            Console.WriteLine("1-Tentar outro CNPJ;");
+                            Console.WriteLine("0-Retornar.");
+
+                            opcao = Console.ReadLine() ?? "";
+                            Console.Clear();
+                        }
+
+                        if (opcao == "0")
+                        {
+                            return;
+                        }
+
+                        continue;
+                    }
+
+                    break;
+                }
+                break;
+            }
 
             _fornecedores.Add(fornecedor);
             Console.Clear();
@@ -614,7 +779,9 @@ namespace Loja_de_Informatica_NET10
             Console.WriteLine("Fornecedor cadastrado com sucesso!\n");
             Console.WriteLine("Precione qualquer tecla para retornar.");
             Console.ReadKey();
+            Console.Clear();
         }
+
 
         //LISTAR FORNECEDORES
         internal void ListarFornecedores()
@@ -622,9 +789,11 @@ namespace Loja_de_Informatica_NET10
             if (_fornecedores.Count == 0)
             {
                 Console.WriteLine("Não existe Fornecedor cadastrado!");
+                Console.WriteLine("---------------------------------------------------------------------\n");
 
                 return;
             }
+
             foreach (Fornecedor fornecedor in _fornecedores)
             {
                 Console.Write($"Nome: ({fornecedor.Nome})");
@@ -633,8 +802,9 @@ namespace Loja_de_Informatica_NET10
             }
         }
 
+
         //BUSCAR FORNECEDOR POR CNPJ
-        internal Fornecedor BuscarFornecedorPorCNPJ(string cnpj)
+        internal Fornecedor? BuscarFornecedorPorCNPJ(string cnpj)
         {
             foreach (Fornecedor fornecedor in _fornecedores)
             {
@@ -646,71 +816,203 @@ namespace Loja_de_Informatica_NET10
             return null;
         }
 
-        //BUSCAR FORNECEDOR POR NOME
-        internal Fornecedor BuscarFornecedorPorNome(string nome)
+
+        //BUSCAR FORNECEDORES POR NOME
+        internal List<Fornecedor> BuscarFornecedoresPorNome(string nome)
         {
+            List<Fornecedor> _fornecedoresEncontrados = new List<Fornecedor>();
+
             foreach (Fornecedor fornecedor in _fornecedores)
             {
-                if (fornecedor.Nome == nome)
+                if (comparador.Compare(fornecedor.Nome, nome) == 0)
                 {
-                    return fornecedor;
+                    _fornecedoresEncontrados.Add(fornecedor);
                 }
             }
-            return null;
+            return _fornecedoresEncontrados;
         }
 
+        /*
         //CONSULTAR FORNECEDOR POR CNPJ
         internal void ConsultarFornecedorCNPJ()
         {
+            if (_fornecedores.Count == 0)
+            {
+                ListarFornecedores();
+                return;
+            }
+
             Console.Write("Informe CNPJ: ");
             string cnpj = Console.ReadLine() ?? "";
 
-            Fornecedor fornecedor = BuscarFornecedorPorCNPJ(cnpj);
+            Fornecedor? fornecedor = BuscarFornecedorPorCNPJ(cnpj);
 
             if (fornecedor == null)
             {
                 Console.WriteLine("Fornecedor não encontrado!");
-
+                Console.WriteLine("Precione qualquer tecla para retornar!");
+                Console.ReadKey();
+                Console.Clear();
                 return;
             }
             Console.Write($"Nome: {fornecedor.Nome}");
             Console.Write($"Telefone: {fornecedor.Telefone}");
         }
+        */
 
-        //CONULTAR FORNECEDOR PELO NOME
-        internal void ConsultarFornecedorNome()
+
+        //CONSULTAR FORNECEDORES PELO NOME
+        internal void ConsultarFornecedoresNome()
         {
-            Console.Write("Informe Nome: ");
+            ListarFornecedores();
 
-            Fornecedor fornecedor = BuscarFornecedorPorNome(Console.ReadLine() ?? "");
-
-            if (fornecedor == null)
+            if (_fornecedores.Count == 0)
             {
-                Console.WriteLine("Fornecedor não encontrado!");
-
                 return;
             }
-            Console.Write($"Nome: {fornecedor.Nome}");
-            Console.Write($"Telefone: {fornecedor.Telefone}");
+
+            List<Fornecedor>? _fornecedoresEncontrados;
+            string nomeFornecedor;
+            while (true)
+            {
+                Console.WriteLine(Menu.nomeLoja);
+                Console.WriteLine("CONSULTAR FUNCIONÁRIO\n");
+
+                Console.WriteLine("INFORME '0' PARA RETORNAR ou!\n");
+                Console.Write("Informe Nome: ");
+                nomeFornecedor = Console.ReadLine() ?? "";
+                Console.Clear();
+
+                if (nomeFornecedor == "0")
+                {
+                    return;
+                }
+
+                if (string.IsNullOrWhiteSpace(nomeFornecedor))
+                {
+                    Console.WriteLine("VALOR INVÁLIDO!");
+                    Console.WriteLine("Precione qualquer tecla para continuar!");
+                    Console.ReadKey();
+                    Console.Clear();
+                    continue;
+                }
+
+                _fornecedoresEncontrados = BuscarFornecedoresPorNome(Console.ReadLine() ?? "");
+
+                while (_fornecedoresEncontrados.Count == 0)
+                {
+                    Console.WriteLine(Menu.nomeLoja);
+                    Console.WriteLine("NENHUM FORNECEDOR ENCONTRADO COM ESTE NOME!\n");
+                    Console.WriteLine("1-Tentar novamente;");
+                    Console.WriteLine("0-Retornar.");
+                    Console.Clear();
+
+                    string opcao = Console.ReadLine() ?? "";
+                    while (opcao == "1" && opcao != "0")
+                    {
+                        Console.WriteLine(Menu.nomeLoja);
+                        Console.WriteLine("OPÇÃO INVÁLIDA!\n");
+                        Console.WriteLine("1-Tentar novamente;");
+                        Console.WriteLine("0-Retornar.");
+                        opcao = Console.ReadLine() ?? "";
+                        Console.Clear();
+                    }
+
+                    if (opcao == "0")
+                    {
+                        return;
+                    }
+
+                    Console.WriteLine(Menu.nomeLoja);
+                    Console.WriteLine("CONSULTAR FUNCIONÁRIO\n");
+                    Console.Write("Informe Nome: ");
+                    nomeFornecedor = Console.ReadLine() ?? "";
+                    Console.Clear();
+
+                    if (string.IsNullOrWhiteSpace(nomeFornecedor))
+                    {
+                        Console.WriteLine("VALOR INVÁLIDO!");
+                        Console.WriteLine("Precione qualquer tecla para continuar!");
+                        Console.ReadKey();
+                        Console.Clear();
+                        continue;
+                    }
+
+                    _fornecedoresEncontrados = BuscarFornecedoresPorNome(Console.ReadLine() ?? "");
+                }
+
+                break;
+            }
+
+            foreach (Fornecedor fornecedor in _fornecedoresEncontrados)
+            {
+                Console.Write($"Nome: {fornecedor.Nome}");
+                Console.Write($"Telefone: {fornecedor.Telefone}\n");
+            }
+
+            Console.WriteLine("\nPrecione qualquer tecla para retornar!");
+
+            Console.ReadKey();
+            Console.Clear();
         }
+
 
         //REMOVER FORNECEDOR
         internal void RemoverFornecedorCNPJ()
         {
+            Console.WriteLine(Menu.nomeLoja);
+            Console.WriteLine("REMOVER FUNCIONÁRIO\n");
+            Console.WriteLine("PARA RETORNAR INFORME '0' ou");
             Console.Write("Informe CNPJ: ");
             string cnpj = Console.ReadLine() ?? "";
+            Console.Clear();
 
-            Fornecedor fornecedor = BuscarFornecedorPorCNPJ(cnpj);
-
-            if (fornecedor == null)
+            if (cnpj == "0")
             {
-                Console.WriteLine("Fornecedor não encontrado!");
-
                 return;
             }
+
+            Fornecedor? fornecedor = BuscarFornecedorPorCNPJ(cnpj);
+
+            while (fornecedor == null)
+            {
+                Console.WriteLine(Menu.nomeLoja);
+                Console.WriteLine("REMOVER FUNCIONÁRIO\n");
+                Console.WriteLine("FORNECEDOR NÃO ENCONTRADO!\n");
+                Console.WriteLine("1-Tentar novamente;");
+                Console.WriteLine("0-Retornar.");
+                Console.Clear();
+
+                string opcao = Console.ReadLine() ?? "";
+                while (opcao != "1" && opcao != "0")
+                {
+                    Console.WriteLine(Menu.nomeLoja);
+                    Console.WriteLine("OPCAO INVÁLIDA!\n");
+                    Console.WriteLine("1-Tentar novamente;");
+                    Console.WriteLine("0-Retornar.");
+                    opcao = Console.ReadLine() ?? "";
+                    Console.Clear();
+                }
+
+                if (opcao == "0")
+                {
+                    return;
+                }
+
+                Console.WriteLine(Menu.nomeLoja);
+                Console.WriteLine("REMOVER FUNCIONÁRIO\n");
+                Console.Write("Informe CNPJ: ");
+                cnpj = Console.ReadLine() ?? "";
+                fornecedor = BuscarFornecedorPorCNPJ(cnpj);
+                Console.Clear();
+            }
+
             _fornecedores.Remove(fornecedor);
 
-            Console.WriteLine("Fornecedor foi removido com sucesso!");
+            Console.WriteLine("Fornecedor foi removido com sucesso!\n");
+            Console.WriteLine("Informe qualquer tecla para retornar.");
+            Console.ReadKey();
+            Console.Clear();
         }
 
         //EDITAR FORNECEDOR
@@ -720,7 +1022,7 @@ namespace Loja_de_Informatica_NET10
             Console.Write("Informe CNPJ: ");
             string cnpj = Console.ReadLine() ?? "";
 
-            Fornecedor fornecedor = BuscarFornecedorPorCNPJ(cnpj);
+            Fornecedor? fornecedor = BuscarFornecedorPorCNPJ(cnpj);
 
             if (fornecedor == null)
             {
@@ -1073,7 +1375,9 @@ namespace Loja_de_Informatica_NET10
             Console.WriteLine("Informe NOME do fornecedor!\n");
             ListarFornecedores();
             Console.Write("\nFornecedor: ");
-            Fornecedor fornecedor = BuscarFornecedorPorNome(Console.ReadLine() ?? "");
+            List<Fornecedor>? _fornecedoresEncontrados = BuscarFornecedoresPorNome(Console.ReadLine() ?? "");
+
+            /* REVISAR TRECHO
             while (fornecedor == null)
             {
                 Console.WriteLine("Fornecedor não encontrado!");
@@ -1083,6 +1387,7 @@ namespace Loja_de_Informatica_NET10
                 fornecedor = BuscarFornecedorPorNome(Console.ReadLine() ?? "");
             }
             produto.NomeFornecedor = fornecedor.Nome;
+            */
 
             //NOME PRODUTO
             Console.Write("Nome: ");

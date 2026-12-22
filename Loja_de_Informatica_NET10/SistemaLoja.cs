@@ -1127,7 +1127,7 @@ namespace Loja_de_Informatica_NET10
             //NOME
             Console.WriteLine("Informe novo valor ou precione ENTER para próximo campo!\n");
             Console.WriteLine($"Nome: ({fornecedor.Nome}): ");
-            string nome = Console.ReadLine() ?? "";
+            string nome = Console.ReadLine()?.Trim() ?? "";
 
             if (!string.IsNullOrWhiteSpace(nome))
             {
@@ -1136,7 +1136,19 @@ namespace Loja_de_Informatica_NET10
 
             //TELEFONE
             Console.WriteLine($"Telefone: ({fornecedor.Telefone}): ");
-            string telefone = Console.ReadLine() ?? "";
+            string telefone = Utilitarios.somenteNumeros(Console.ReadLine()?.Trim() ?? "");
+            Console.Clear();
+
+            while (telefone.Length != 11)
+            {
+                Console.WriteLine("TELEFONE INVÁLIDO!\n");
+                Console.WriteLine("Formato telefone precisa ser 'DDD'+ 9 numerais:");
+                Console.WriteLine($"Telefone: ({fornecedor.Telefone}): ");
+                telefone = Utilitarios.somenteNumeros(Console.ReadLine()?.Trim() ?? "");
+                Console.Clear();
+            }
+
+
 
             if (!string.IsNullOrWhiteSpace(telefone))
             {

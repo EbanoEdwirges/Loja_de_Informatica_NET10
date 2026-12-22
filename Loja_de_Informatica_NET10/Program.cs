@@ -27,159 +27,177 @@ namespace Loja_de_Informatica_NET10
                 string opcao = menu.MenuPrincipal();
 
                 //1-Funcionário!
-                if (opcao == "1")
+                switch (opcao)
                 {
-                    while (true) //Mantém no Menu Funcionário após return dos métodos a baixo
-                    {
-
-                        opcao = menu.MenuFuncionario();
-
-                        //1-Cadastrar
-                        if (opcao == "1")
+                    case "1":
+                        while (true) //Mantém no Menu Funcionário após return dos métodos a baixo
                         {
-                            sistemaLoja.CadastrarFuncionario();
-                        }
+                            opcao = menu.MenuFuncionario();
 
-                        //2-Consultar por Nome
-                        else if (opcao == "2")
-                        {
-                            sistemaLoja.ConsultarFuncionariosNome();
-                        }
+                            switch (opcao)
+                            {
+                                //1-Cadastrar
+                                case "1":
+                                    sistemaLoja.CadastrarFuncionario();
+                                    break;
 
-                        //3-Editar
-                        else if (opcao == "3")
-                        {
-                            sistemaLoja.EditarFuncionarioCPF();
-                        }
+                                //2-Consultar por Nome
+                                case "2":
+                                    sistemaLoja.ConsultarFuncionariosNome();
+                                    break;
 
-                        //4-Remover
-                        else if (opcao == "4")
-                        {
-                            sistemaLoja.RemoverFuncionarioCPF();
-                        }
+                                //3-Editar
+                                case "3":
+                                    sistemaLoja.EditarFuncionarioCPF();
+                                    break;
 
-                        //0-Retornar
-                        else if (opcao == "0")
-                        {
+                                //4-Remover
+                                case "4":
+                                    sistemaLoja.RemoverFuncionarioCPF();
+                                    break;
+
+                                //0-Retornar
+                                case "0":
+                                    break;
+                            }
                             break;
                         }
-                    }
-                }
+                        break;
 
-                //2-Fornecedor!
-                else if (opcao == "2")
-                {
-                    while (true)
-                    {
-                        opcao = menu.MenuFornecedor();
-
-                        //1-Cadastrar Fornecedor
-                        if (opcao == "1")
+                    //2-Fornecedor!
+                    case "2":
+                        while (true)
                         {
-                            sistemaLoja.CadastrarFornecedor();
-                        }
+                            opcao = menu.MenuFornecedor();
 
-                        //2-Consultar por Nome
-                        else if (opcao == "2")
-                        {
-                            sistemaLoja.ConsultarFornecedoresNome();
-                        }
+                            switch (opcao)
+                            {
+                                //1-Cadastrar Fornecedor
+                                case "1":
+                                    sistemaLoja.CadastrarFornecedor();
+                                    break;
 
-                        //3-Editar
-                        else if (opcao == "3")
-                        {
-                            sistemaLoja.EditarFornecedorCNPJ();
-                        }
+                                //2-Consultar por Nome
+                                case "2":
+                                    sistemaLoja.ConsultarFornecedoresNome();
+                                    break;
 
-                        //4-Remover
-                        else if (opcao == "4")
-                        {
-                            sistemaLoja.RemoverFornecedorCNPJ();
-                        }
+                                //3-Editar
+                                case "3":
+                                    sistemaLoja.EditarFornecedorCNPJ();
+                                    break;
 
-                        //0-Retornar
-                        else if (opcao == "0")
-                        {
+                                //4-Remover
+                                case "4":
+                                    sistemaLoja.RemoverFornecedorCNPJ();
+                                    break;
+
+                                //0-Retornar
+                                case "0":
+                                    break;
+                            }
                             break;
                         }
+                        break;
 
-                    }
+                    //3-Produto!
+                    case "3":
+                        opcao = menu.MenuProduto();
 
-                }
-
-                //3-Produto!
-                else if (opcao == "3")
-                {
-                    opcao = menu.MenuProduto();
-
-                    while (true)
-                    {
-                        //1-Cadastrar Produto
-                        if (opcao == "1")
+                        while (true)
                         {
-                            sistemaLoja.CadastrarProduto();
-                        }
+                            switch (opcao)
+                            {
+                                //1-Cadastrar Produto
+                                case "1":
+                                    sistemaLoja.CadastrarProduto();
+                                    break;
 
-                        //2-Consultar Produto
-                        else if (opcao == "2")
-                        {
-                            sistemaLoja.ConsultarProdutoPorNome();
-                        }
+                                //2-Consultar Produto
+                                case "2":
+                                    sistemaLoja.ConsultarProdutoPorNome();
+                                    break;
 
-                        //3-Editar Produto
-                        else if (opcao == "3")
-                        {
-                            sistemaLoja.EditarProduto();
-                        }
+                                //3-Editar Produto
+                                case "3":
+                                    sistemaLoja.EditarProduto();
+                                    break;
 
-                        //4-Remover
-                        else if (opcao == "4")
-                        {
-                            sistemaLoja.RemoverProduto();
-                        }
+                                //4-Remover
+                                case "4":
+                                    sistemaLoja.RemoverProduto();
+                                    break;
 
-                        //0-Retornar
-                        else if (opcao == "0")
-                        {
+                                //0-Retornar
+                                case "0":
+                                    break;
+                            }
                             break;
                         }
+                        break;
 
-                    }
-                }
+                    //4-Cliente!
+                    case "4":
+                        opcao = menu.MenuCliente();
+                        while (true)
+                        {
+                            switch (opcao)
+                            {
+                                case "1":
+                                case "2":
+                                case "3":
+                                case "4":
 
-                //4-Cliente!
-                else if (opcao == "4")
-                {
-                    menu.MenuCliente();
-                }
+                                case "0":
+                                    break;
+                            }
 
-                //5-Compra!
-                else if (opcao == "5")
-                {
-                    menu.MenuCompra();
-                }
+                        }
 
-                //6-Venda!
-                else if (opcao == "6")
-                {
-                    opcao = menu.MenuVenda();
+                    //5-Compra!
+                    case "5":
+                        opcao = menu.MenuCompra();
+                        while (true)
+                        {
+                            switch (opcao)
+                            {
+                                case "1":
+                                case "2":
+                                case "3":
+                                case "4":
+                                case "0":
+                                    break;
+                            }
+                            break;
+                        }
+                        break;
 
-                    if (opcao == "1")
-                    {
 
-                    }
+                    //6-Venda!
+                    case "6":
+                        opcao = menu.MenuCompra();
+                        while (true)
+                        {
+                            switch (opcao)
+                            {
+                                case "1":
+                                case "2":
+                                case "3":
+                                case "4":
+                                case "0":
+                                    break;
+                            }
+                            break;
+                        }
+                        break;
 
-                }
+                    //Sair
+                    case "0":
+                        return;
 
-                //Sair
-                else if (opcao == "0")
-                {
-                    return;
                 }
 
             }
-
-
 
 
         }

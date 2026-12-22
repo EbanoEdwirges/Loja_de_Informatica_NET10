@@ -18,24 +18,10 @@ namespace Loja_de_Informatica_NET10
         //MÉTODO EXIBIR MENU PRINCIPAL
         public string MenuPrincipal()
         {
-            Console.WriteLine(nomeLoja);
-
-            Console.WriteLine("Seguir para:\n");
-            Console.WriteLine("1-Funcionários;");
-            Console.WriteLine("2-Fornecedores;");
-            Console.WriteLine("3-Produtos;");
-            Console.WriteLine("4-Clientes;");
-            Console.WriteLine("5-Compra;");
-            Console.WriteLine("6-Venda;\n");
-            Console.WriteLine("0-Sair.");
-            string entrada = Console.ReadLine() ?? "";
-
-            while (entrada != "1" && entrada != "2" && entrada != "3" && entrada != "4" && entrada != "5" && entrada != "6" && entrada != "0")
+            while (true)
             {
-                Console.Clear();
                 Console.WriteLine(nomeLoja);
-                Console.WriteLine(opcaoErro);
-                Console.WriteLine("Informe valor numérico para:\n");
+                Console.WriteLine("ESCOLHA:\n");
                 Console.WriteLine("1-Funcionários;");
                 Console.WriteLine("2-Fornecedores;");
                 Console.WriteLine("3-Produtos;");
@@ -43,77 +29,100 @@ namespace Loja_de_Informatica_NET10
                 Console.WriteLine("5-Compra;");
                 Console.WriteLine("6-Venda;\n");
                 Console.WriteLine("0-Sair.");
-                entrada = Console.ReadLine() ?? "";
-            }
-            Console.Clear();
+                string entrada = Console.ReadLine()?.Trim() ?? "";
+                Console.Clear();
 
-            return entrada;
+                switch (entrada)
+                {
+                    case "1":
+                    case "2":
+                    case "3":
+                    case "4":
+                    case "5":
+                    case "6":
+                    case "0":
+                        return entrada;
+
+                    default:
+                        Console.WriteLine(opcaoErro);
+                        Console.WriteLine("Precione qualquer tecla para tentar novamento!");
+                        Console.ReadKey();
+                        Console.Clear();
+                        break;
+                }
+            }
         }
 
         //MENU FUNCIONÁRIOS
         public string MenuFuncionario()
         {
-            Console.WriteLine(nomeLoja);
-            Console.WriteLine("FUNCIONÁRIOS:\n");
-            Console.WriteLine("1-Cadastrar Funcionário;");
-            Console.WriteLine("2-Consultar;");
-            Console.WriteLine("3-Editar;");
-            Console.WriteLine("4-Remover;\n");
-            Console.WriteLine("0-Retornar.");
-            string entrada = Console.ReadLine() ?? "";
-
-            while (entrada != "1" && entrada != "2" && entrada != "3" && entrada != "4" && entrada != "0")
+            while (true)
             {
-                Console.Clear();
                 Console.WriteLine(nomeLoja);
                 Console.WriteLine("FUNCIONÁRIOS:\n");
-                Console.WriteLine(opcaoErro);
-                Console.WriteLine("Informe:\n");
-                Console.WriteLine("1-Cadastrar Funcionário;");
+                Console.WriteLine("1-Cadastrar;");
                 Console.WriteLine("2-Consultar;");
                 Console.WriteLine("3-Editar;");
                 Console.WriteLine("4-Remover;\n");
                 Console.WriteLine("0-Retornar.");
-                entrada = Console.ReadLine() ?? "";
-            }
-            Console.Clear();
+                string entrada = Console.ReadLine()?.Trim() ?? "";
+                Console.Clear();
 
-            return entrada;
+                switch (entrada)
+                {
+                    case "1":
+                    case "2":
+                    case "3":
+                    case "4":
+                    case "0":
+                        return entrada;
+
+                    default:
+                        Console.WriteLine(opcaoErro);
+                        Console.WriteLine("Precione qualquer tecla para tentar novamento!");
+                        Console.ReadKey();
+                        Console.Clear();
+                        break;
+                }
+            }
+
         }
 
         //MENU FORNECEDORES
         public string MenuFornecedor()
         {
-            Console.WriteLine(nomeLoja);
-            Console.WriteLine("FORNECEDORES!\n");
-            Console.WriteLine("CADASTRO FORNECEDOR!\n");
-            Console.WriteLine("1-Cadastrar;");
-            Console.WriteLine("2-Consultar;");
-            Console.WriteLine("3-Editar;");
-            Console.WriteLine("4-Remover;");
-            Console.WriteLine("5-Produtos Fornecedor;\n");
-            Console.WriteLine("0-Retornar.");
-            string entrada = Console.ReadLine() ?? "";
-
-            while (entrada != "1" && entrada != "2" && entrada != "3" && entrada != "4" && entrada != "5" && entrada != "0")
+            while (true)
             {
-                Console.Clear();
                 Console.WriteLine(nomeLoja);
                 Console.WriteLine("FORNECEDORES!\n");
-                Console.WriteLine("CADASTRO FORNECEDOR!\n");
-                Console.WriteLine(opcaoErro);
-                Console.WriteLine("Informe:\n");
                 Console.WriteLine("1-Cadastrar;");
                 Console.WriteLine("2-Consultar;");
                 Console.WriteLine("3-Editar;");
                 Console.WriteLine("4-Remover;");
                 Console.WriteLine("5-Produtos Fornecedor;\n");
                 Console.WriteLine("0-Retornar.");
-                entrada = Console.ReadLine() ?? "";
-            }
-            Console.Clear();
+                string entrada = Console.ReadLine()?.Trim() ?? "";
+                Console.Clear();
 
-            return entrada;
+                switch (entrada)
+                {
+                    case "1":
+                    case "2":
+                    case "3":
+                    case "4":
+                    case "5":
+                    case "6":
+                    case "0":
+                        return entrada;
+
+                    default:
+                        Console.WriteLine(opcaoErro);
+                        Console.WriteLine("Precione qualquer tecla para tentar novamento!");
+                        Console.ReadKey();
+                        Console.Clear();
+                        break;
+                }
+            }
         }
 
         //MENU PRODUTOS
